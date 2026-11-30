@@ -12,12 +12,19 @@ public class Drone
     public string Describe()
     {
         // TODO
+        if (!string.IsNullOrWhiteSpace(Name))
+            return $"{Name}";
+            
         return "";
     }
 
     public bool NeedsService()
     {
         // TODO
+
+        if (FlightHours >= 100)
+            return true;
+
         return false;
     }
 }
