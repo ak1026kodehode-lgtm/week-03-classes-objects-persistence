@@ -4,11 +4,17 @@ string path = "blackbox.txt";
 
 if (!File.Exists(path))
 {
-    Console.WriteLine("File dont exist");
+    File.WriteAllText(path, "example:\nlorem ipsum\n \nThis is just example text");
+    Console.WriteLine($"{path} didn't exist, file automaticly added.");
 }
 else
 {
-    Console.WriteLine("File exist");
+    string[] text = File.ReadAllLines(path);
+
+    foreach (string line in text)
+    {
+        Console.WriteLine(line);
+    }
 }
 
 // TODO: Les så alle linjene og skriv dem ut.
