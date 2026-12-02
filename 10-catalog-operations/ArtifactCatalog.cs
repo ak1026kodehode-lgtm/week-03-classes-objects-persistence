@@ -5,16 +5,27 @@ public class ArtifactCatalog
     public void Add(Artifact artifact)
     {
         // TODO
+        artifacts.Add(artifact);
     }
 
     public void PrintAll()
     {
-        // TODO
+        foreach (var item in artifacts)
+        {
+            Console.WriteLine($"{item.Name}, {item.Origin} ");
+        }
     }
 
     public Artifact? FindByName(string name)
     {
-        // TODO: Finn manuelt med løkke.
+        for (int i = 0; i < artifacts.Count; i++)
+        {
+            if (artifacts[i].Name == name)
+            {
+                return artifacts[i];
+            }
+        }
+
         return null;
     }
 }
