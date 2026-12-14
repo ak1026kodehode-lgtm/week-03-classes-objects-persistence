@@ -41,25 +41,28 @@ void InitializeFile()
 
 List<Creature> LoadFile()
 {
-    if (File.Exists(path))
+    if (!File.Exists(path))
     {
-        Console.WriteLine($"File exists, reading file\n");
-    
-        CreatureOperator operators = new CreatureOperator();
-
-        List<Creature> creatureStrings = new List<Creature>();
-
-        string[] creaturesFromFile = File.ReadAllLines(path);
-
-        foreach (string line in creaturesFromFile)
-        {
-            creatureStrings.Add(operators.ValidateCreature(line));
-        }
-
-        return creatureStrings;
+        return new List<Creature>();
     }
 
-    return null;
+    Console.WriteLine($"File exists, reading file\n");
+    
+    CreatureOperator operators = new CreatureOperator();
+    List<Creature> loadedCreatures = new List<Creature>();
+    string[] creaturesFromFile = File.ReadAllLines(path);
+
+    foreach (string line in creaturesFromFile)
+    {
+        Creature? creature = operators.ValidateCreature(line);
+
+        if (creature != null)
+        {
+            loadedCreatures.Add(creature);
+        }
+    }
+
+    return loadedCreatures;
 }
 
 // TODO: Konverter objektene til linjer og skriv dem til fil.
