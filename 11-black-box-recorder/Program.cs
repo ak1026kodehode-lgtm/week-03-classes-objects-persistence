@@ -8,7 +8,6 @@ if (!File.Exists(path))
     Console.WriteLine($"{path} didn't exist, file automaticly added.");
 }
 
-
 string[] text = File.ReadAllLines(path);
 
 foreach (string line in text)
